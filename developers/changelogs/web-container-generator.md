@@ -2,6 +2,25 @@
 
 ## 2026
 
+### 104.9
+
+Release date: **07/12/2026**
+
+* Container generation: optimization in rules calculation
+
+### 104.8
+
+Release date: **30/11/2026**
+
+* [beta] Commanders Act Gateway: make Amazon Consent Mode compatible with CAG
+
+### 104.7
+
+Release date: **24/11/2026**
+
+* [beta] Share existing concurrent third-party visitor cookie retrieval requests (tcid), if any;
+  Retain delayed responses and report callback errors independently.
+
 ### 104.6
 
 Release date: **23/11/2026**
