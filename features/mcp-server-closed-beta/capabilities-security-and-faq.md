@@ -29,7 +29,10 @@ Some information is subject to additional filters, date ranges, supported site f
 * **SSO and two-factor authentication (2FA)** are supported where configured for your Commanders Act account.
 * Accessible sites and retrieved information are governed by your **Commanders Act user permissions**.
 * OAuth sessions are time-limited. If access expires, the AI client may prompt you to sign in again.
+* **IP restrictions apply to you, not to the MCP server.** If a site restricts access to specific IP addresses, the MCP checks the IP address of the user sending the prompt, exactly as the Commanders Act platform does. If your IP address is not allowed, the MCP returns no data for that site and tells you that access was denied. Sites without IP restrictions are not affected.
 * Access to the MCP is currently limited to participating organizations during its controlled rollout.
+
+
 
 ## What happens to the data?
 
@@ -50,6 +53,10 @@ Yes. Authenticate through the normal Commanders Act login flow, including any co
 ### Why can my colleague see different sites?
 
 Each user is limited by their Commanders Act permissions. Check that the correct identity is connected.
+
+### Why is access denied on a site I can open in the platform?
+
+The site probably restricts access by IP address. The MCP applies the same restriction to the IP address you are connecting from. Check that you are on an allowed network (for example, your company VPN), then try again. If it still fails, contact your Commanders Act administrator or support team.
 
 ### Can it explain how a purchase event reaches my marketing destinations?
 
