@@ -4,7 +4,7 @@ description: Identity graph
 
 # Identity resolution
 
-Identity resolution (aka Fuse v2) is our **live identity reconciliation feature**. \
+Identity resolution (aka Fuse v2) is our **live identity reconciliation feature**.\
 Your customers are using many devices, switching from one channel to another (web, mobile, shops, ads…) and would like a personalized experience across all these devices/channels, from the moment he has given his consent within the [CMP](consent-management/).
 
 For example, a customer can visit your website during the day with his laptop, then click on an ad and come back later to buy with his mobile phone and contact the customer service 2 days after.\
@@ -21,7 +21,17 @@ This **real-time proprietary reconciliation algorithm** is then the core of your
 Technically, it use **reconciliation keys** in order to match the different visitors/users.\
 These keys are defined by you, it can be an email address, a personal ID, a phone number, a postal address…
 
-For now only 1 key is managed, but later you will be able to define multiple keys and prioritize its. For example, you can define that the main key is the email address and, if there is no email address, the second key to check is the phone number or whatever you feel relevant for you and your business.
+#### Multiple reconciliation keys
+
+You can use several reconciliation keys and rank them by priority. For example, the email address can be the main key (priority 0) and the phone number the second key.
+
+Keys are used to reconcile both the data you collect (events, conversions) and the data you import.
+
+A merge between 2 users happens when they share the same value on a reconciliation key. The newest user is merged into the oldest one: its data is moved to the oldest user, and the newest user is deleted.
+
+If keys give conflicting results, the key with the highest priority (priority 0) wins.
+
+> **Setup.** Reconciliation keys are set up by your Commanders Act consultant. If you already use Identity resolution and want to add a key, contact them: existing data needs to be processed by our team so the new key also applies to it.
 
 A merge between 2 users will happen if a match is detected because the reconciliation key is the same for the 2 users (email address, for example). The newest user is merged into the oldest one. The data collected for the newest user is stored on the oldest one, and the newest user is deleted.
 
@@ -47,7 +57,7 @@ When we will operate a merge, we will take into consideration the latest consent
 
 ## How are managed shared devices?
 
-Some devices are strictly personal, like mobile phones, but others could be shared like tablets. For example, in a family, the husband can use the tablet and 1 hour later the wife can use also the tablet. The algorithm is able to identify  and manage this behavior.
+Some devices are strictly personal, like mobile phones, but others could be shared like tablets. For example, in a family, the husband can use the tablet and 1 hour later the wife can use also the tablet. The algorithm is able to identify and manage this behavior.
 
 As soon as it detects a new reconciliation key (login, email address, user\_id) different from the previous session on the device, it can distinguish different users and address the right user.
 
