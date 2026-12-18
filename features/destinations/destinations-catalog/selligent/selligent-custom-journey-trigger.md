@@ -28,17 +28,17 @@ This destination is currently under final review and will be available soon.
 {% endhint %}
 
 [Selligent](https://doc.commandersact.com/features/destinations/destinations-catalog/selligent) is an omnichannel marketing automation platform.\
-This destination reports segment membership changes to Selligent by triggering a custom journey entry point. When a user enters a segment, Selligent receives a call with `statut` = `1`. When the user leaves it, Selligent receives a call with `statut` = `0`. Each call carries the user's Selligent master identifier (`individu_maitre_id`) and the segment name, so Selligent can keep one up-to-date membership record per user and segment, and use it to start or stop journeys.
+This destination reports segment membership changes to Selligent by triggering a custom journey entry point. When a user enters a segment, Selligent receives a call with <mark style="color:blue;">`statut`</mark>  = <mark style="color:blue;">`1`</mark> . When the user leaves it, Selligent receives a call with <mark style="color:blue;">`statut`</mark>  = <mark style="color:blue;">`0`</mark> . Each call carries the user's Selligent master identifier (<mark style="color:blue;">`individu_maitre_id`</mark> ) and the segment name, so Selligent can keep one up-to-date membership record per user and segment, and use it to start or stop journeys.
 
 ## Key features
 
 The Selligent Custom Journey Trigger destination provides the following key features:
 
 * **Segment membership sync**: segment entries and exits are sent to Selligent as they happen. No file export or manual import is needed.
-* **Active / not active status**: each user and segment pair is sent with a status (`1` on entry, `0` on exit). Selligent keeps the latest status rather than a history of calls.
+* **Active / not active status**: each user and segment pair is sent with a status (<mark style="color:blue;">`1`</mark>  on entry, <mark style="color:blue;">`0`</mark>  on exit). Selligent keeps the latest status rather than a history of calls.
 * **Order preserved within a batch**: if the same user enters and leaves the same segment within one batch, the two calls are sent in their original order, so the final status in Selligent is the right one.
 * **Date normalization**: the optional creation date accepts ISO 8601 dates and Unix timestamps, and is converted to the format Selligent expects.
-* **Reliable outcome reporting**: an event is only reported as `success` when Selligent confirms the record was inserted or updated, not just when the API call was received.
+* **Reliable outcome reporting**: an event is only reported as <mark style="color:blue;">`success`</mark>  when Selligent confirms the record was inserted or updated, not just when the API call was received.
 
 ## Destination setup
 
@@ -61,10 +61,10 @@ Your Selligent contact provides the client ID, the client secret, the organizati
 
 #### Segment names
 
-Each record in Selligent is identified by the user's `individu_maitre_id` **and** the segment name. The segment name is sent as it is in Commanders Act, with leading and trailing spaces removed.
+Each record in Selligent is identified by the user's <mark style="color:blue;">`individu_maitre_id`</mark>  **and** the segment name. The segment name is sent as it is in Commanders Act, with leading and trailing spaces removed.
 
 {% hint style="warning" %}
-**Segment names are limited to 20 characters.** A segment whose name is longer is **not truncated**: every entry and exit for that segment is rejected with `segment_name_too_long`. Truncating would risk merging two different segments into the same Selligent records. Rename the segment before activating it on this destination.
+**Segment names are limited to 20 characters.** A segment whose name is longer is **not truncated**: every entry and exit for that segment is rejected with <mark style="color:blue;">`segment_name_too_long`</mark> . Truncating would risk merging two different segments into the same Selligent records. Rename the segment before activating it on this destination.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -84,7 +84,7 @@ If a setting is missing or invalid, no event is sent and the whole batch fails w
 
 {% hint style="info" %}
 Properties can be remapped using our [Smart Mapping](https://doc.commandersact.com/features/destinations/advanced-mapping#smart-mapping) feature.\
-To stop sending the optional `Vendor Creation Date`, clear its mapping.
+To stop sending the optional <mark style="color:blue;">`Vendor Creation Date`</mark> , clear its mapping.
 {% endhint %}
 
 <table><thead><tr><th width="204">Smart Mapping Fields</th><th width="202">Commanders Act Default Properties</th><th width="200">Sent to Selligent as</th><th>Rules</th></tr></thead><tbody><tr><td><code>Individu Maitre Id</code></td><td><code>user.id</code></td><td><code>individu_maitre_id</code></td><td><em><strong><code>Required</code></strong></em>. Digits only, maximum <code>2147483647</code>. A missing value is rejected with <code>missing_individu_maitre_id</code>; a value with letters, signs, decimals or above the maximum is rejected with <code>invalid_individu_maitre_id</code>.</td></tr><tr><td><code>Vendor Creation Date</code></td><td><em>None</em></td><td><code>vendor_creation_dt</code></td><td>Optional. See accepted formats below. A value that cannot be converted is <strong>not sent</strong>, and the event is still processed.</td></tr></tbody></table>
@@ -114,7 +114,7 @@ The following values are set automatically:
 | `2026-12-16T14:35`, `16/12/2026`    | _Not sent_                | Seconds are required; other formats are not supported |
 
 {% hint style="info" %}
-ISO dates **without** a time zone are sent without any conversion. Timestamps and dates ending in `Z` are sent in UTC. If your dates mix both, the values stored in Selligent will not share the same time reference.
+ISO dates **without** a time zone are sent without any conversion. Timestamps and dates ending in <mark style="color:blue;">`Z`</mark>  are sent in UTC. If your dates mix both, the values stored in Selligent will not share the same time reference.
 {% endhint %}
 
 #### Request example
