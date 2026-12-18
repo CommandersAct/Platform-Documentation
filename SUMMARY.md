@@ -244,7 +244,7 @@
       * [Salesforce Commerce Cloud](features/destinations/destinations-catalog/salesforce/salesforce-commerce-cloud.md)
     * [SAP Commerce Cloud](features/destinations/destinations-catalog/sap-commerce-cloud.md)
     * [Selligent](features/destinations/destinations-catalog/selligent/README.md)
-      * [Selligent Audience](features/destinations/destinations-catalog/selligent/selligent-audience.md)
+      * [Selligent Custom Journey Trigger](features/destinations/destinations-catalog/selligent/selligent-custom-journey-trigger.md)
       * [Selligent Audience Export](features/destinations/destinations-catalog/selligent/selligent-audience-export.md)
     * [Skai](features/destinations/destinations-catalog/skai.md)
     * [Smart Adserver](features/destinations/destinations-catalog/smartadserver.md)
