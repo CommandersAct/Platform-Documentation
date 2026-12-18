@@ -4,6 +4,14 @@ description: The latest updates made to our documentation articles
 
 # Documentation updates
 
+## 18/12/2026
+
+Destination documentation:
+
+{% content-ref url="../features/destinations/destinations-catalog/selligent/selligent-custom-journey-trigger.md" %}
+[selligent-custom-journey-trigger.md](../features/destinations/destinations-catalog/selligent/selligent-custom-journey-trigger.md)
+{% endcontent-ref %}
+
 ## 27/11/2026
 
 Destination documentation (updates):
