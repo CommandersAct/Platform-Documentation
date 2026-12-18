@@ -46,7 +46,7 @@ The Selligent Custom Journey Trigger destination provides the following key feat
 Select the segments to share in the **Audience** tab. To send only users who granted a given consent category, use the **Filters** tab (see [Destination filters](https://doc.commandersact.com/features/destinations/destination-filters)).
 {% endhint %}
 
-#### Prerequisites on the Selligent side
+### Prerequisites on the Selligent side
 
 The custom journey and its entry point must already exist in Selligent before you activate this destination. The entry point must accept the following parameters:
 
@@ -59,7 +59,7 @@ The custom journey and its entry point must already exist in Selligent before yo
 
 Your Selligent contact provides the client ID, the client secret, the organization API URL, and the journey and entry point names.
 
-#### Segment names
+### Segment names
 
 Each record in Selligent is identified by the user's <mark style="color:blue;">`individu_maitre_id`</mark>  **and** the segment name. The segment name is sent as it is in Commanders Act, with leading and trailing spaces removed.
 
@@ -74,13 +74,13 @@ The link between a segment and its records in Selligent relies only on the name:
 * **Two segments with the same name** update the same records in Selligent.
 {% endhint %}
 
-#### Configuration
+### Configuration
 
 <table><thead><tr><th width="342">Setting</th><th>Description</th></tr></thead><tbody><tr><td><code>Client Id</code></td><td><em><strong><code>Required</code></strong></em><br>Client identifier provided by Selligent.</td></tr><tr><td><code>Client Secret</code></td><td><em><strong><code>Required</code></strong></em><br>Client secret provided by Selligent, usually through a separate channel. It is sent with the client ID to authenticate each call and never appears in logs.</td></tr><tr><td><code>Organization API URL</code></td><td><em><strong><code>Required</code></strong></em><br>Base URL of your Selligent organization API, for example <code>https://&#x3C;instance>.slgnt.eu/Portal/Api/organizations/&#x3C;ORGANIZATION>/</code>. Must start with <code>https://</code>. A trailing slash is optional.</td></tr><tr><td><code>Custom Journey Name</code></td><td><em><strong><code>Required</code></strong></em><br>Name of the custom journey in Selligent. Default: <code>COMMANDERS_ACT_INBOUND</code>. Letters, digits, <code>_</code> and <code>-</code> only.</td></tr><tr><td><code>Entry Point Name</code></td><td><em><strong><code>Required</code></strong></em><br>Name of the entry point within that journey. Default: <code>commanders_act_input</code>. Letters, digits, <code>_</code> and <code>-</code> only.</td></tr></tbody></table>
 
 If a setting is missing or invalid, no event is sent and the whole batch fails with one of the following details: <mark style="color:blue;">`missing_credentials`</mark> , <mark style="color:blue;">`invalid_organization_url`</mark> , <mark style="color:blue;">`invalid_journey_or_entrypoint`</mark> .
 
-### Field mappings
+## Field mappings
 
 {% hint style="info" %}
 Properties can be remapped using our [Smart Mapping](https://doc.commandersact.com/features/destinations/advanced-mapping#smart-mapping) feature.\
@@ -101,7 +101,7 @@ The following values are set automatically:
 | `statut`       | `1` for `user_enters_segment`, `0` for `user_leaves_segment` |
 | `user_id`      | `0` (fixed value)                                            |
 
-#### Vendor Creation Date formats
+## Vendor Creation Date formats
 
 | Value in your data                  | Sent to Selligent         | Note                                                  |
 | ----------------------------------- | ------------------------- | ----------------------------------------------------- |
@@ -117,7 +117,7 @@ The following values are set automatically:
 ISO dates **without** a time zone are sent without any conversion. Timestamps and dates ending in <mark style="color:blue;">`Z`</mark>  are sent in UTC. If your dates mix both, the values stored in Selligent will not share the same time reference.
 {% endhint %}
 
-#### Request example
+## Request example
 
 For a user entering the segment `VIP`:
 
@@ -133,7 +133,7 @@ For a user entering the segment `VIP`:
 }
 ```
 
-### Reading delivery statuses in Event Delivery
+## Reading delivery statuses in Event Delivery
 
 Selligent can answer a call as received while still refusing it functionally: the actual outcome is in the response message. An event is reported as `success` only when Selligent confirms the record was inserted or updated. Any other answer is reported as <mark style="color:blue;">`rejected`</mark> , with Selligent's message as the detail.
 
