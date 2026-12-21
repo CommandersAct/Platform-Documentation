@@ -102,9 +102,30 @@ Once a Gateway exists, **Administration > Gateway** becomes your dashboard. From
 
 * **Search** by name or **filter** by status (Active, Suspended…).
 * **Add a gateway** or **Load a gateway from another site**.
-* **Review the Gateway table**: name, domain, first-party path, Google ID, status and number of declared libraries. Use the row icons to edit or delete (deletion asks for confirmation).
+* **Review the Gateway table**: name, domain, first-party path, Google ID, status and number of declared libraries. Use the row icons to edit or deactivate.
 * **Unload** configurations listed under _Loaded from other sites_ when you no longer need them.
 * Open **Manage libraries** (below the table) to go to First-Party Tag Hosting.
+
+#### **Deactivate a Gateway**
+
+You can deactivate a Gateway on your own from **Administration > Gateway**, with the toggle button on its row.&#x20;
+
+**Deactivate or unload?**
+
+* **Deactivate** will suspend the Gateway configuration from the site that owns it.
+* **Unload** only removes a configuration loaded from another site (listed under _Loaded from other sites_). The original configuration stays intact on its own site.
+
+<figure><img src="../../.gitbook/assets/image (663).png" alt=""><figcaption></figcaption></figure>
+
+**When deactivation is blocked**
+
+A Gateway that is loaded on one or more other sites can't be deactivated, because those sites still rely on its configuration. In that case, the toggle button is not visible. First unload the Gateway on each of those sites, then deactivate it from its original site.
+
+<figure><img src="../../.gitbook/assets/image (664).png" alt=""><figcaption></figcaption></figure>
+
+{% hint style="warning" %}
+**Deactivation only affects the platform, not your CDN.** The first-party path route and the Worker code stay in place until your technical team removes them. Also check any scripts that still point to this path, for example the OneTag configuration or tC.clientCollectDns.
+{% endhint %}
 
 #### First-Party Tag Hosting
 
