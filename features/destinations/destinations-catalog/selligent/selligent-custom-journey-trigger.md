@@ -53,7 +53,7 @@ The custom journey and its entry point must already exist in Selligent before yo
 | Parameter            | Type on Selligent side                  | Content                                                       |
 | -------------------- | --------------------------------------- | ------------------------------------------------------------- |
 | `individu_maitre_id` | Integer (SQL `INT`)                     | Master individual identifier of the user                      |
-| `segment_name`       | Text, 20 characters max (`VARCHAR(20)`) | Name of the Commanders Act segment                            |
+| `segment_name`       | Text, 80 characters max (`VARCHAR(80)`) | Name of the Commanders Act segment                            |
 | `statut`             | Status                                  | `1` (active, segment entry) or `0` (not active, segment exit) |
 | `vendor_creation_dt` | Date and time (`DATETIME`)              | Optional creation date                                        |
 
@@ -64,7 +64,7 @@ Your Selligent contact provides the client ID, the client secret, the organizati
 Each record in Selligent is identified by the user's <mark style="color:blue;">`individu_maitre_id`</mark>  **and** the segment name. The segment name is sent as it is in Commanders Act, with leading and trailing spaces removed.
 
 {% hint style="warning" %}
-**Segment names are limited to 20 characters.** A segment whose name is longer is **not truncated**: every entry and exit for that segment is rejected with <mark style="color:blue;">`segment_name_too_long`</mark> . Truncating would risk merging two different segments into the same Selligent records. Rename the segment before activating it on this destination.
+**Segment names are limited to 80 characters.** A segment whose name is longer is **not truncated**: every entry and exit for that segment is rejected with <mark style="color:blue;">`segment_name_too_long`</mark> . Truncating would risk merging two different segments into the same Selligent records. Rename the segment before activating it on this destination.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -97,7 +97,7 @@ The following values are set automatically:
 
 | Property Name  | Property Value                                               |
 | -------------- | ------------------------------------------------------------ |
-| `segment_name` | `context.segment_name`, trimmed (20 characters max)          |
+| `segment_name` | `context.segment_name` (80 characters max)                   |
 | `statut`       | `1` for `user_enters_segment`, `0` for `user_leaves_segment` |
 | `user_id`      | `0` (fixed value)                                            |
 
