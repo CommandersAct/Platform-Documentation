@@ -8,7 +8,7 @@ description: >-
 
 ## Overview
 
-Commanders Act supports SAML 2.0 based Single Sign-On authentication and authorization.&#x20;
+Commanders Act supports SAML 2.0 based Single Sign-On authentication and authorization.
 
 <figure><img src="../../.gitbook/assets/fc15c751-6b66-4ade-9fd9-a631ff90edc7.png" alt=""><figcaption><p>Worklfow diagram of the Single Sign-On functionality.</p></figcaption></figure>
 
@@ -25,20 +25,23 @@ Please contact a Commanders Act consultant to initiate the setup. You will then 
 
 ### SAML Endpoints
 
-Following you will find an overview of the SAML API endpoints used by Commanders Act.&#x20;
+Following you will find an overview of the SAML API endpoints used by Commanders Act.
 
-**ACS URL/Endpoint URL** \
+**ACS URL/Endpoint URL**\
 https://platform.commandersact.com/saml2-acs/\<name>
 
-**Login URL** \
+**Login URL**\
 https://platform.commandersact.com/saml/\<name>
+
+**Logout URL**\
+https://platform.commandersact.com/saml2-logout/\<name>
 
 **SP Entity ID/Partner's Realm**\
 commanders-act
 
 ### SAML Attributes
 
-Following SAML attributes are currently supported. It is required to send the email attribute.&#x20;
+Following SAML attributes are currently supported. It is required to send the email attribute.
 
 | Attribute                  | Description          | Type                                                                                                                                                                                        |
 | -------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
