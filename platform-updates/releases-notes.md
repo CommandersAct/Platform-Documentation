@@ -6,7 +6,7 @@ description: >-
 
 # Release notes
 
-## Version 1.0.56 - October 2026
+## Version 10.0.40 - October 2026
 
 ### Data Management & Activation
 
@@ -85,7 +85,7 @@ Search in Segment Overview now displays only folders containing matching segment
 
 **Why it matters:** Find the right audience faster, especially in large segment libraries organized across multiple folders.
 
-## **Release 1.0.55 - 16/09 - 2026**
+## **Release 10.0.39 - 16/09 - 2026**
 
 <figure><img src="../.gitbook/assets/ChatGPT Image 16 sept. 2026, 19_12_05.png" alt=""><figcaption></figcaption></figure>
 
@@ -118,7 +118,7 @@ The guided setup also includes:
 
 This makes Commanders Act Gateway a **single first-party infrastructure that can support multiple services and use cases**, while significantly reducing the technical effort required for deployment.
 
-## **Release 1.0.54 - 08/09 - 2026**
+## **Release 10.0.38 - 08/09 - 2026**
 
 **New: Cookie Inventory and improved RCS workflows**
 
@@ -136,7 +136,7 @@ The RCS navigation has been refreshed, **Live Scan is now Live Traffic**, and up
 
 **Cookie Inventory tells you what RCS observes. Cookie Notice Manager tells you what is declared.**
 
-## **Release 10.0.53 - August - 2026**
+## **Release 10.0.37 - August - 2026**
 
 ### Realtime Cookie Scanner
 
@@ -219,7 +219,7 @@ An independent external accessibility organisation specialising in digital acces
 * ✅ Profile Explorer’s Segment filter now lists active segments only.
 * ↗️ Segment Overview now lets users open a segment in a new browser tab, making it easier to compare segments and move between analyses.
 
-## Release 10.0.36 - June - 2026
+## Release 10.0.37 - June - 2026
 
 #### Real Time Cookie Scanner updates:
 

@@ -1128,7 +1128,7 @@ Examples:
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-12345"></script>
 
 <!-- Use -->
-<script async src="/mypath/"></script>
+<script async src="/mypath/google_subpath/"></script>
 ```
 
 **Meta (Facebook Pixel)**
